@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wesołych Świąt!</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: white;
+    background: #071321;
+}
+
+.page-background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background-image:
+        linear-gradient(rgba(0,0,0,.12), rgba(0,0,0,.22)),
+        url("https://www.tapeteos.pl/data/media/185/big/swieta__boze_narodzenie__christmas_5120x3200_123_choinki__snieg.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+header {
+    width: 100%;
+    height: 100px;
+    background-image: url("https://usagif.com/wp-content/uploads/gify/christmas-lights-transparent-background-18.gif");
+    background-repeat: repeat-x;
+    background-position: top center;
+    background-size: auto 100px;
+}
+
+main {
+    min-height: 120vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 5vh 0 15vh;
+}
+
+.side-panel {
+    position: fixed;
+    top: 110px;
+    bottom: 24px;
+    z-index: 2;
+    width: clamp(90px, 16vw, 190px);
+    display: grid;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: center;
+    justify-items: center;
+    pointer-events: none;
+}
+
+.side-panel--left {
+    left: 2vw;
+}
+
+.side-panel--right {
+    right: 2vw;
+}
+
+.character {
+    width: 100%;
+    max-width: 155px;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,.4));
+}
+
+.center-panel {
+    position: relative;
+    z-index: 4;
+    width: min(680px, 52vw);
+    padding: 28px 22px;
+    text-align: center;
+    background: rgba(0,0,0,.82);
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 18px;
+    box-shadow: 0 8px 35px rgba(0,0,0,.5);
+    backdrop-filter: blur(5px);
+}
+
+.center-panel h1 {
+    margin: 0 0 14px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #fff0cf;
+    text-shadow:
+        0 3px 0 #8e2436,
+        0 5px 16px rgba(0,0,0,.8);
+}
+
+.note {
+    margin: 0 0 14px;
+    line-height: 1.7;
+    font-size: 16px;
+    color: white;
+}
+
+.greeting {
+    margin: 0 0 22px;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.6;
+    color: #f5e9e9;
+}
+
+.main-photo {
+    display: block;
+    width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+    border-radius: 10px;
+    margin: 0 auto;
+}
+
+.spoiler-box {
+    position: relative;
+    margin: 18px 0 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px dashed rgba(255, 240, 207, 0.55);
+    background: rgba(155, 36, 56, 0.25);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.spoiler-box:hover {
+    background: rgba(193, 59, 82, 0.35);
+    border-color: rgba(255, 240, 207, 0.9);
+}
+
+.spoiler-box__teaser {
+    margin: 0;
+    line-height: 1.6;
+    font-size: 16px;
+    color: #fff0cf;
+    letter-spacing: 0.04em;
+}
+
+.spoiler-box__hint {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #ffe6a8;
+    opacity: 0.95;
+}
+
+.spoiler-box__revealed {
+    display: none;
+}
+
+.spoiler-box.is-revealed {
+    border-style: solid;
+    border-color: rgba(255, 240, 207, 0.28);
+    background: rgba(255, 255, 255, 0.07);
+    cursor: default;
+}
+
+.spoiler-box.is-revealed .spoiler-box__teaser,
+.spoiler-box.is-revealed .spoiler-box__hint {
+    display: none;
+}
+
+.spoiler-box.is-revealed .spoiler-box__revealed {
+    display: block;
+}
+
+.question {
+    margin: 0;
+    line-height: 1.6;
+    font-size: 16px;
+    color: #fff0cf;
+}
+
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.link-button {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.7);
+    color: white;
+    background: #9b2438;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.link-button:hover {
+    background: #c13b52;
+    transform: translateY(-3px);
+}
+
+
+.snowflake {
+    position: fixed;
+    top: -12px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: white;
+    opacity: .9;
+    box-shadow: 0 0 5px white;
+    pointer-events: none;
+    z-index: 10;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    from {
+        transform: translate3d(0, -15px, 0);
+    }
+    to {
+        transform: translate3d(35px, 110vh, 0);
+    }
+}
+
+/* TABLETY */
+@media (max-width: 800px) {
+    .center-panel {
+        width: 58vw;
+        padding: 18px 12px;
+    }
+
+    .side-panel {
+        width: 15vw;
+        gap: 12px;
+    }
+
+    .character {
+        max-width: 95px;
+    }
+
+    .center-panel h1 {
+        font-size: clamp(30px, 6vw, 48px);
+    }
+
+    .greeting {
+        font-size: 15px;
+    }
+}
+
+/* TELEFONY */
+@media (max-width: 500px) {
+    .center-panel {
+        width: 64vw;
+        padding: 14px 9px;
+    }
+
+    .side-panel {
+        width: 14vw;
+        top: 90px;
+        gap: 8px;
+    }
+
+    .character {
+        max-width: 68px;
+    }
+
+    .note,
+    .question,
+    .spoiler-box__teaser {
+        font-size: 13px;
+    }
+
+    .link-button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    header {
+        height: 80px;
+        background-size: auto 80px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-background"></div>
+
+<header></header>
+
+<aside class="side-panel side-panel--left" aria-label="Panel lewy">
+    <img class="character left-1" src="https://media1.tenor.com/m/fjrxb7469cgAAAAC/momonga-chiikawa.gif" alt="">
+    <img class="character left-2" src="https://media1.tenor.com/m/fjrxb7469cgAAAAC/momonga-chiikawa.gif" alt="">
+    <img class="character left-3" src="https://media1.tenor.com/m/fjrxb7469cgAAAAC/momonga-chiikawa.gif" alt="">
+</aside>
+
+
+<aside class="side-panel side-panel--right" aria-label="Panel prawy">
+    <img class="character right-1" src="https://media1.tenor.com/m/fjrxb7469cgAAAAC/momonga-chiikawa.gif" alt="">
+    <img class="character right-2" src="https://media1.tenor.com/m/fjrxb7469cgAAAAC/momonga-chiikawa.gif" alt="">
+    <img class="character right-3" src="https://media1.tenor.com/m/fjrxb7469cgAAAAC/momonga-chiikawa.gif" alt="">
+</aside>
+
+<main>
+
+<section class="center-panel">
+
+    <h1>Wesołych Świąt!</h1>
+
+    
+    <p class="note">
+        Well planowałem więcej niż nawzajem sooo enjoy :3
+    </p>
+
+   
+    <p class="greeting">
+        Więc Julio moja droga w ten cudowny świąteczny zimowy czas życzę ci spokoju, szczęścia, wielu radości. Nie zapominając o wspomnieniu wielu pyszności. Aby ten rok nie był tak srogi jak blok, którego twój wzrok ma dość. Aby wena płynęła jak woda podczas odpowiedzi. By niektóre jednostki ludzkie przejawiły inicjatywę współpracy zamiast nadzorowania prac jak kadra kierownicza (może weź się chociaż o owocowe czwartki spytaj). Aby nie raz było ci dane śmiać się do rozpuku, jako iż jest to twój najcudowniejszy stan. By twoje prace rozbrzmiewały w jeszcze większej palecie kolorów i ich odcieni. Aby rozterki omijały cię jak satyra, którą często posługuje się w swoich wypowiedziach. I oby ten czas spędzony z bliskimi ukoił twoje zszarpane nerwy. Wesołych świąt!
+    </p>
+
+  
+    <img
+        class="main-photo"
+        src="psiak.gif"
+        alt="psiak.gif"
+    >
+
+    <div class="spoiler-box" role="button" tabindex="0" aria-expanded="false">
+        <p class="spoiler-box__teaser">hau hau hau</p>
+        <span class="spoiler-box__hint">Kliknij</span>
+
+        <div class="spoiler-box__revealed">
+            <p class="question">Ogólnie tak jak byłem ciekawy na starcie jaka naprawdę jesteś, tak okazało się że jesteś poprostu cholernie urocza. I nie kłamiąc o tym wcale spodobało mi się spędzanie z tobą czasu. Może nawet za bardzo patrząc na ten paragraf. Long story short i got a miażdzyciel (z ang crush) on your cute ass. Więc zastanawiam się czy jest szansa, że czujesz się tak samo</p>
+
+            <div class="buttons">
+                <a
+                    class="link-button"
+                    href="https://open.spotify.com/playlist/3ehIp09I82E0qxXfQa7kUD?si=c32d8cd6b54d4797"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Tak
+                </a>
+
+                <a
+                    class="link-button"
+                    href="https://open.spotify.com/intl-pl/track/30C4LSxZHCWNtUjnZUxEoJ?si=a1c02024d88d484e"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Nie
+                </a>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+</main>
+
+<script>
+document.querySelectorAll(".spoiler-box").forEach((spoiler) => {
+    const links = Array.from(spoiler.querySelectorAll("a.link-button"));
+
+    const syncLinksState = () => {
+        const revealed = spoiler.classList.contains("is-revealed");
+        spoiler.setAttribute("aria-expanded", String(revealed));
+        links.forEach((link) => {
+            link.setAttribute("aria-disabled", String(!revealed));
+            if (revealed) {
+                link.removeAttribute("tabindex");
+            } else {
+                link.setAttribute("tabindex", "-1");
+            }
+        });
+    };
+
+    const reveal = () => {
+        if (spoiler.classList.contains("is-revealed")) {
+            return;
+        }
+        spoiler.classList.add("is-revealed");
+        syncLinksState();
+    };
+
+    spoiler.addEventListener("click", (e) => {
+        if (e.target.closest("a.link-button")) {
+            return;
+        }
+        reveal();
+    });
+
+    spoiler.addEventListener("keydown", (e) => {
+        if (e.target.closest("a.link-button")) {
+            return;
+        }
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            reveal();
+        }
+    });
+
+    syncLinksState();
+});
+
+for (let i = 0; i < 65; i++) {
+    const flake = document.createElement("span");
+
+    flake.className = "snowflake";
+
+    flake.style.left =
+        Math.random() * 100 + "vw";
+
+    flake.style.animationDuration =
+        (7 + Math.random() * 9) + "s";
+
+    flake.style.animationDelay =
+        (-Math.random() * 16) + "s";
+
+    document.body.appendChild(flake);
+}
+</script>
+
+</body>
+</html>
